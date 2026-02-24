@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srinithi B · portfolio · connected pages</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #eef2f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+        /* main container simulates a simple navigation / page wrapper */
+        .site-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 60px -15px rgba(0,20,40,0.25);
+            overflow: hidden;
+        }
+
+        /* navigation connecting three pages */
+        .nav-bar {
+            background: #0f1a28;
+            padding: 1rem 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            border-bottom: 1px solid #2b3e5a;
+        }
+        .nav-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            margin-right: auto;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #b4c8e5;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a i {
+            margin-right: 6px;
+            width: 1.1rem;
+        }
+        .nav-links a.active {
+            color: white;
+            border-bottom-color: #ffb347;
+        }
+        .nav-links a:hover {
+            color: white;
+            border-bottom-color: #7f9ef5;
+        }
+
+        /* page container (all pages use same wrapper) */
+        .page-container {
+            padding: 2rem 2.5rem;
+            background: white;
+        }
+
+        /* ========== HOME page layout (two columns, like original but connected) ========= */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 2.1fr;
+            gap: 2rem;
+        }
+        /* left panel home */
+        .left-home {
+            background: #f8fafd;
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 4px 12px rgba(0,20,40,0.05);
+        }
+        .profile-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f1a28;
+            line-height: 1.2;
+        }
+        .profile-tag {
+            background: #e1e9f5;
+            color: #1f3a5f;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.8rem 0 1rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .summary-home {
+            border-left: 4px solid #4f7df3;
+            padding-left: 1.2rem;
+            color: #2d425e;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .section-title-left {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            color: #3b5575;
+            text-transform: uppercase;
+            margin: 1.5rem 0 1rem 0;
+            border-bottom: 1.5px solid #dbe2ec;
+            padding-bottom: 0.3rem;
+        }
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #1f324b;
+        }
+        .contact-row i {
+            width: 1.2rem;
+            color: #4f7df3;
+        }
+        .contact-row a {
+            color: #1f324b;
+            text-decoration: none;
+            border-bottom: 1px dotted #9bb1cc;
+        }
+        .hobby-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.8rem 0;
+        }
+        .hobby-item {
+            background: #e5ecf5;
+            border-radius: 40px;
+            padding: 0.3rem 1.1rem;
+            font-size: 0.85rem;
+            color: #1b3149;
+        }
+        .hobby-item i {
+            margin-right: 5px;
+            color: #4f7df3;
+        }
+        .photo-interest-home {
+            background: #fef5e7;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0 0.2rem;
+            border-left: 6px solid #f0b558;
+        }
+
+        /* right home */
+        .right-home {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        .right-block {
+            background: #f8fafd;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+        .block-title {
+            font-weight: 700;
+            color: #0f1a28;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+        }
+        .exp-item {
+            margin-bottom: 1rem;
+        }
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #17345c;
+        }
+        .exp-date {
+            font-weight: 400;
+            color: #59749b;
+            font-size: 0.85rem;
+        }
+        .exp-desc {
+            font-size: 0.9rem;
+            color: #2f405b;
+            margin-top: 0.2rem;
+        }
+        .tools-home {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+        .tool-chip {
+            background: white;
+            border: 1px solid #cbd6e6;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* ===== PHOTOGRAPHY PAGE (dedicated) ===== */
+        .photo-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .photo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .photo-header h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a2b3e;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .photo-card {
+            background: #f2f6fd;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1rem 1rem;
+            text-align: center;
+            transition: 0.2s;
+            border: 1px solid #dee9f2;
+        }
+        .photo-card i {
+            font-size: 3.2rem;
+            color: #8a6e3c;
+            background: #faeedb;
+            padding: 1rem;
+            border-radius: 50%;
+            margin-bottom: 0.8rem;
+        }
+        .photo-card h4 {
+            font-weight: 600;
+            color: #1f324b;
+        }
+        .photo-card p {
+            color: #526f92;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .camera-note {
+            background: #0f1a28;
+            color: #edeff2;
+            border-radius: 30px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .camera-note i {
+            font-size: 2.5rem;
+            color: #f0b558;
+        }
+
+        /* ===== CONTACT PAGE (UPDATED - removed the specific section) ===== */
+        .contact-page {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .contact-details-card {
+            background: #f5f8ff;
+            border-radius: 2rem;
+            padding: 2rem;
+        }
+        .contact-details-card h3 {
+            color: #0f1a28;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .contact-method i {
+            font-size: 1.2rem;
+            background: #e2ecfe;
+            padding: 0.6rem;
+            border-radius: 50%;
+            color: #2b4c8c;
+            width: 2.5rem;
+            text-align: center;
+        }
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .social-links a {
+            background: #0f1a28;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .map-embed {
+            background: #e3ecf5;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            text-align: center;
+        }
+        .map-placeholder i {
+            font-size: 3rem;
+            color: #59749b;
+            margin-bottom: 1rem;
+        }
+
+        /* footer small connection */
+        .footer-note {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            color: #5e768e;
+            border-top: 1px solid #d8e2f0;
+        }
+
+        /* active page visibility (simple toggle using ID, we use manual for demo, all visible but only one page shown at a time? no, we want connected pages via anchor, but user needs separate pages. since it's single html we show all pages stacked with nav anchors (jump). but requirement: "details in connecting pages" = linking between pages. we create three distinct sections and use nav to scroll, plus separate "pages" feeling) */
+
+        .page-section {
+            scroll-margin-top: 2rem;
+        }
+        .hidden-link {
+            display: none;
+        }
+        .btn-resume {
+            background: #0f1a28;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: none;
+            cursor: default;
+        }
+        @media (max-width:700px){
+            .home-grid, .contact-page { grid-template-columns: 1fr; }
+            .nav-bar { flex-direction: column; align-items: start; }
+        }
+    </style>
+</head>
+<body>
+<div class="site-wrapper">
+    <!-- navigation bar : connects three pages (home, photography, contact) -->
+    <div class="nav-bar">
+        <div class="nav-logo">Srinithi B <span style="font-size: 0.9rem; font-weight:300; margin-left: 10px; color:#9bb7dd;">lecturer</span></div>
+        <div class="nav-links">
+            <a href="#home-page" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="#photography-page"><i class="fas fa-camera-retro"></i> Photography</a>
+            <a href="#contact-page"><i class="fas fa-address-card"></i> Contact</a>
+        </div>
+    </div>
+
+    <!-- HOME PAGE section (connected) -->
+    <section id="home-page" class="page-container page-section">
+        <div class="home-grid">
+            <!-- left column -->
+            <div class="left-home">
+                <div class="profile-name">Srinithi B</div>
+                <span class="profile-tag">Lecture · lifelong learner</span>
+                <div class="summary-home">
+                    <i class="fas fa-quote-left" style="color:#4f7df3; opacity:0.6;"></i> Enthusiastic Learner in new technologies. I love to update myself with new trends. Optimistic with people and surroundings.
+                </div>
+
+                <div class="section-title-left"><i class="fas fa-graduation-cap" style="margin-right: 6px;"></i> Education</div>
+                <div style="margin-bottom: 0.8rem;"><strong>CSE · CGPA 70.9%</strong> <span style="color:#4f658a;">2020-24</span><br>Sri Ranganathan Institute, Coimbatore</div>
+                <div style="margin-bottom: 0.8rem;"><strong>HSC (60.3%)</strong> <span style="color:#4f658a;">2019-20</span><br>Sri Venkateshwar Vidyalaya HSS, Erode</div>
+                <div><strong>SSLC (70.6%)</strong> <span style="color:#4f658a;">2017-18</span><br>Sri Venkateshwar Vidyalaya HSS, Erode</div>
+
+                <div class="section-title-left" style="margin-top: 1.5rem;"><i class="fas fa-address-book"></i> contact</div>
+                <div class="contact-row"><i class="fas fa-map-pin"></i> 59, Kandaswamy st, Vairapalayam, Erode-638003</div>
+                <div class="contact-row"><i class="fas fa-phone"></i> 9626317831</div>
+                <div class="contact-row"><i class="fas fa-envelope"></i> srinithiboopathi9942@gmail.com</div>
+                <div class="contact-row"><i class="fab fa-linkedin"></i> /srinithiboopathi</div>
+                <div class="contact-row"><i class="fab fa-github"></i> /Srinithi1408</div>
+
+                <div class="section-title-left">hobbies & interests</div>
+                <div class="hobby-box">
+                    <span class="hobby-item"><i class="fas fa-fist-raised"></i> Silambam</span>
+                    <span class="hobby-item"><i class="fas fa-book"></i> Story telling</span>
+                    <span class="hobby-item"><i class="fas fa-video"></i> Video editing</span>
+                    <span class="hobby-item"><i class="fas fa-puzzle-piece"></i> Sudoku</span>
+                    <span class="hobby-item" style="background:#efe2cf;"><i class="fas fa-camera"></i> Photography</span>
+                </div>
+                <!-- explicit photography interest (as requested) -->
+                <div class="photo-interest-home">
+                    <i class="fas fa-camera" style="color:#c07d2a; font-size:1.2rem;"></i> <strong>interested in photography</strong> — visual storytelling, natural light, and editing. This gallery page connects my creative eye.
+                </div>
+            </div>
+
+            <!-- right column (work, projects, tools, training) -->
+            <div class="right-home">
+                <div class="right-block">
+                    <div class="block-title"><i class="fas fa-briefcase"></i> work experience</div>
+                    <div class="exp-item">
+                        <div class="exp-header"><span>Lecturer @ Sri Ranganathan Polytechnic College</span> <span class="exp-date">June 2024 – present</span></div>
+                        <div class="exp-desc">1 year of teaching, guiding students in programming & core CS.</div>
+                    </div>
+                </div>
+                <div class="right-block">
+                    <div class="block-title"><i class="fas fa-laptop-code"></i> internships</div>
+                    <div class="exp-header">Python Programming <span class="exp-date">May–July 2023</span></div><div class="exp-desc">OneData Solutions</div>
+                    <div class="exp-header" style="margin-top:8px;">Business Leadership Academy <span class="exp-date">Sep 2022</span></div><div class="exp-desc">Idhayam groups</div>
+                    <div class="exp-header" style="margin-top:8px;">Java Programming <span class="exp-date">Mar 2022</span></div><div class="exp-desc">Refinement Software</div>
+                </div>
+                <div class="right-block">
+                    <div class="block-title"><i class="fas fa-microchip"></i> key projects</div>
+                    <div><strong>Automated Braking System</strong> – smart sensors, real‑time data to central platform.</div>
+                    <div style="margin-top:10px;"><strong>Smart city waste management</strong> – connected trash cans with fill‑level monitoring.</div>
+                </div>
+                <div class="right-block">
+                    <div class="block-title"><i class="fas fa-wrench"></i> tools & languages</div>
+                    <div class="tools-home">
+                        <span class="tool-chip">Android Studio</span><span class="tool-chip">PyCharm</span><span class="tool-chip">VS Code</span><span class="tool-chip">Photoshop</span>
+                        <span class="tool-chip">Python</span><span class="tool-chip">Java</span><span class="tool-chip">HTML/CSS</span>
+                    </div>
+                </div>
+                <div class="right-block">
+                    <div class="block-title"><i class="fas fa-certificate"></i> certifications & training</div>
+                    <div>▸ Cloud Programming in Java (NPTL)</div>
+                    <div>▸ Full Stack Python (GUVI)</div>
+                    <div>▸ AI for India 2.0 (GUVI)</div>
+                    <div>▸ Python @ Macnus, Java @ Neolysis, Cloud @ Oracle June 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTOGRAPHY PAGE (connected, with gallery style) -->
+    <section id="photography-page" class="page-container page-section" style="background: #fcfdff; border-top: 1px solid #dde5f0;">
+        <div class="photo-gallery">
+            <div class="photo-header">
+                <h2><i class="fas fa-camera-retro" style="color:#b77929;"></i> Photography interest</h2>
+                <span class="btn-resume"><i class="fas fa-sun"></i> natural light explorer</span>
+            </div>
+            <p style="color:#3b4f6e; max-width:80%;">Beyond academics, I actively pursue photography — street, nature, and details. Here is a glimpse of my visual perspective.</p>
+            <div class="photo-grid">
+                <div class="photo-card"><i class="fas fa-tree"></i><h4>nature</h4><p>landscapes & greenery</p></div>
+                <div class="photo-card"><i class="fas fa-city"></i><h4>street</h4><p>urban moments</p></div>
+                <div class="photo-card"><i class="fas fa-camera"></i><h4>portrait</h4><p>expressive light</p></div>
+                <div class="photo-card"><i class="fas fa-clock"></i><h4>long exposure</h4><p>experimental</p></div>
+                <div class="photo-card"><i class="fas fa-leaf"></i><h4>macro</h4><p>hidden details</p></div>
+                <div class="photo-card"><i class="fas fa-umbrella-beach"></i><h4>travel</h4><p>stories through frames</p></div>
+            </div>
+            <div class="camera-note">
+                <i class="fas fa-camera"></i>
+                <span> Photography helps me notice details, strengthens my project documentation, and brings creativity into technical work.  <strong>#visual thinker</strong></span>
+            </div>
+            <p style="text-align: right; margin-top: 0.5rem;"><i class="fas fa-arrow-left"></i> back to <a href="#home-page" style="color:#1f5090;">home</a>  •  <a href="#contact-page" style="color:#1f5090;">contact</a></p>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE (UPDATED - removed the specific section) -->
+    <section id="contact-page" class="page-container page-section" style="background: #f5f9ff;">
+        <div class="contact-page">
+            <div class="contact-details-card">
+                <h3>let's connect</h3>
+                <div class="contact-method"><i class="fas fa-phone-alt"></i> +91 9626317831</div>
+                <div class="contact-method"><i class="fas fa-envelope"></i> srinithiboopathi9942@gmail.com</div>
+                <div class="contact-method"><i class="fab fa-linkedin"></i> linkedin.com/in/srinithiboopathi</div>
+                <div class="contact-method"><i class="fab fa-github"></i> github.com/Srinithi1408</div>
+                <div class="social-links">
+                    <a href="#home-page"><i class="fas fa-user"></i> portfolio</a>
+                    <a href="#photography-page"><i class="fas fa-camera"></i> gallery</a>
+                </div>
+                <p style="color:#37567b; margin-top: 1.5rem;"><i class="fas fa-map-pin"></i> 59, Kandaswamy street, Vairapalayam, Erode-638003</p>
+            </div>
+            <div class="map-embed">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-location-dot"></i>
+                    <h4>Erode, Tamil Nadu</h4>
+                    <!-- Removed the specific section as requested -->
+                </div>
+            </div>
+        </div>
+        <div class="footer-note">
+            ← <a href="#home-page" style="color:#1f3a5f;">home</a>  •  <a href="#photography-page" style="color:#1f3a5f;">photography</a>  •  <i class="fas fa-camera"></i> interest included
+        </div>
+    </section>
+</div>
+<!-- small caption: connected pages via navigation -->
+<div style="margin-top: 1rem; color:#486582;">pages: home · photography · contact — all details connected</div>
+</body>
+</html>
